@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bluffkollen – känn igen bedrägerier</title>
+  <meta name="description" content="Känn igen bedrägerier i sms, chatt, mejl, spel och på köp-sälj-sajter: hitta varningssignalerna, se vad som händer om du klickar, lär dig reglerna och vad du gör efteråt.">
+  <meta name="skolappar:version" content="1.0.0">
+  <meta name="skolappar:updated" content="2026-12-04">
+  <meta name="theme-color" content="#1f4e5f">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="app.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script></head>
+<body>
+  <main id="app" class="app">
+    <!-- Top left is Kotten's (Skolappar's home button): the bar starts to the right of it (style.css, .bar) -->
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <section class="screen" id="home">
+      <h1>Bluffkollen</h1>
+      <p class="lead">Bluffar kommer i sms, i spelchatten, i mejlen och på köp-sälj-sajter. Lär dig se signalerna innan du klickar.</p>
+      <div class="stations">
+        <button class="station" data-go="signal" type="button"><span class="emoji" aria-hidden="true">🚩</span><b>Hitta signalerna</b><small>tryck på det som avslöjar bluffen</small><i id="star-signal"></i></button>
+        <button class="station" data-go="flow" type="button"><span class="emoji" aria-hidden="true">👆</span><b>Om du klickar</b><small>följ bluffen steg för steg</small><i id="star-flow"></i></button>
+        <button class="station" data-go="rules" type="button"><span class="emoji" aria-hidden="true">🛡️</span><b>Reglerna</b><small>gör det – eller gör det aldrig?</small><i id="star-rules"></i></button>
+        <button class="station" data-go="after" type="button"><span class="emoji" aria-hidden="true">🧯</span><b>Om det redan hänt</b><small>vad gör du – och vad först?</small><i id="star-after"></i></button>
+        <button class="station" data-go="build" type="button"><span class="emoji" aria-hidden="true">🛠️</span><b>Bluffverkstan</b><small>bygg ett meddelande, se vad läsaren ser</small><i id="star-build"></i></button>
+        <button class="station" data-go="quiz" type="button"><span class="emoji" aria-hidden="true">📝</span><b>Slutkollen</b><small>åtta blandade frågor</small><i id="star-quiz"></i></button>
+      </div>
+      <div class="radar-box" id="radar-box" aria-live="polite"></div>
+      <div class="row"><button class="secondary" data-go="help" type="button">Har du blivit lurad?</button><button class="ghost" data-go="teacher" type="button">För läraren</button></div>
+      <p class="fine">Alla företag, appar, spel, adresser och nummer i appen är påhittade. Gratis, utan konto och utan reklam. Ingenting om dig lämnar enheten – stjärnorna sparas bara här.</p>
+    </section>
+
+    <section class="screen" id="signal" hidden>
+      <h2>Hitta signalerna <span class="count" id="signal-count"></span></h2>
+      <div id="signal-body" class="body"></div>
+    </section>
+
+    <section class="screen" id="flow" hidden>
+      <h2>Om du klickar <span class="count" id="flow-count"></span></h2>
+      <div id="flow-body" class="body"></div>
+    </section>
+
+    <section class="screen" id="rules" hidden>
+      <h2>Reglerna <span class="count" id="rules-count"></span></h2>
+      <div id="rules-body" class="body"></div>
+    </section>
+
+    <section class="screen" id="after" hidden>
+      <h2>Om det redan hänt <span class="count" id="after-count"></span></h2>
+      <div id="after-body" class="body"></div>
+    </section>
+
+    <section class="screen" id="build" hidden>
+      <h2>Bluffverkstan <span class="count" id="build-count"></span></h2>
+      <div id="build-body" class="body"></div>
+    </section>
+
+    <section class="screen" id="quiz" hidden>
+      <h2>Slutkollen <span class="count" id="quiz-count"></span></h2>
+      <div id="quiz-body" class="body"></div>
+    </section>
+
+    <section class="screen" id="help" hidden>
+      <h2>Har du blivit lurad?</h2>
+      <p class="task">Det är inte ditt fel. Bedragare är proffs på att lura folk i alla åldrar. Gör så här – i den här ordningen:</p>
+      <ol class="steps">
+        <li><b>Stoppa.</b> Har du lämnat ut kort, konto eller BankID: ring banken direkt. Numret finns i bankens app, på bankens webbplats eller på kortet.</li>
+        <li><b>Berätta</b> för en vuxen du litar på – en förälder, mentor eller kurator.</li>
+        <li><b>Spara</b> skärmbilder, nummer, adresser och kvitton.</li>
+        <li><b>Byt lösenord</b> och slå på tvåstegsverifiering om ett konto är kapat. Varna vänner på ett annat sätt.</li>
+        <li><b>Anmäl</b> kontot eller annonsen i appen, och polisanmäl på polisen.se eller på 114 14. Är någon i fara just nu: 112.</li>
+      </ol>
+      <p class="task">Läs mer (öppnas i en ny flik):</p>
+      <ul class="links">
+        <li><a href="https://polisen.se" target="_blank" rel="noopener">polisen.se</a> – om bedrägerier och hur du anmäler</li>
+        <li><a href="https://www.hallakonsument.se" target="_blank" rel="noopener">hallakonsument.se</a> – när du handlat i en butik som inte levererar</li>
+        <li><a href="https://internetstiftelsen.se" target="_blank" rel="noopener">internetstiftelsen.se</a> – guider om säkerhet på nätet</li>
+      </ul>
+    </section>
+
+    <section class="screen" id="teacher" hidden>
+      <h2>För läraren</h2>
+      <p class="task">Bluffkollen tränar eleverna i att granska meddelanden kritiskt, förstå hur vanliga bedrägerier är uppbyggda, vilka följder brott som penningmålvakt får, och vad man gör om något redan hänt.</p>
+      <h3>Lgr22, centralt innehåll</h3>
+      <ul class="lgr" id="lgr-list"></ul>
+      <h3>Så kan du använda appen</h3>
+      <ol class="steps">
+        <li>Visa <b>Hitta signalerna</b> på projektorn: klassen pekar ut fraserna och röstar Bluff/Äkta innan någon trycker.</li>
+        <li>Eleverna kör stationerna två och två (15–20 min) och jämför sin bluffradar – vilka signaler missade de?</li>
+        <li>Avsluta i <b>Bluffverkstan</b>: grupper bygger ett meddelande, en annan grupp letar signaler. Diskutera sedan penningmålvakter.</li>
+      </ol>
+      <h3>Att diskutera</h3>
+      <ul class="steps">
+        <li>Varför letar bedragare efter just unga som kan låna ut sitt konto? Vem tar risken – och vem tjänar pengarna?</li>
+        <li>Varför skäms många som blivit lurade, och vad gör det lättare att berätta?</li>
+        <li>Vems ansvar är det att stoppa bluffar – ditt, bankens, plattformens eller statens?</li>
+      </ul>
+      <p class="fine">Alla namn, adresser och nummer i exemplen är påhittade. Inget sparas utanför enheten. Varje station är en kort omgång (2–4 minuter) med förklaringar efter varje svar.</p>
+    </section>
+  </main>
+  <script src="core.js"></script>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
